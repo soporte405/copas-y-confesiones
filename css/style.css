@@ -1,0 +1,875 @@
+/* ==========================================
+   VARIABLES Y ESTILOS BASE (MOBILE-FIRST)
+   ========================================== */
+:root {
+  --bg-oscuro: #12121a;
+  --bg-tarjeta-ui: #1e1e2c;
+  --texto-principal: #ffffff;
+  --texto-secundario: #a0a0b8;
+  --acento-primario: #ff4b5c;
+  --acento-secundario: #3a86ff;
+  --borde-suave: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-oscuro);
+  color: var(--texto-principal);
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 460px; /* Formato ideal de celular en escritorio y móvil */
+  min-height: 100dvh;
+  padding: 20px 16px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Control de pantallas */
+.pantalla {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  gap: 18px;
+  animation: fadeIn 0.25s ease;
+}
+
+.pantalla.activa {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================
+   PANTALLA 1: INICIO Y CONFIGURACIÓN
+   ========================================== */
+.header-inicio {
+  text-align: center;
+  padding-top: 6px;
+}
+
+.header-inicio h1 {
+  font-size: 1.75rem;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.header-inicio p {
+  color: var(--texto-secundario);
+  font-size: 0.92rem;
+}
+
+.caja-config {
+  background-color: var(--bg-tarjeta-ui);
+  border: 1px solid var(--borde-suave);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.caja-config label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.input-grupo {
+  display: flex;
+  gap: 8px;
+}
+
+.input-grupo input {
+  flex: 1;
+  background: var(--bg-oscuro);
+  border: 1px solid var(--borde-suave);
+  color: var(--texto-principal);
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.input-grupo input:focus {
+  border-color: var(--acento-primario);
+}
+
+.tags-jugadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 10px;
+}
+
+.tag-jugador {
+  background: rgba(255, 75, 92, 0.16);
+  border: 1px solid rgba(255, 75, 92, 0.45);
+  color: #ff9aa3;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.tag-jugador:hover {
+  background: rgba(255, 75, 92, 0.28);
+}
+
+/* Interruptor Modo Tragos */
+.switch-fila {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.switch-fila small {
+  display: block;
+  color: var(--texto-secundario);
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #38384d;
+  transition: 0.25s;
+  border-radius: 999px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.25s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #2ec4b6;
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* Grilla de Modos / Mazos */
+.grid-modos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-modo {
+  background: var(--bg-oscuro);
+  border: 1px solid var(--borde-suave);
+  border-radius: 14px;
+  padding: 14px 10px;
+  color: var(--texto-principal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.btn-modo:active {
+  transform: scale(0.96);
+}
+
+.btn-modo:hover {
+  border-color: var(--acento-primario);
+  background: #222233;
+}
+
+.btn-modo .icono {
+  font-size: 1.6rem;
+}
+
+.btn-modo strong {
+  font-size: 0.95rem;
+}
+
+.btn-modo small {
+  font-size: 0.76rem;
+  color: var(--texto-secundario);
+}
+
+/* ==========================================
+   PANTALLA 2: TABLERO DE JUEGO
+   ========================================== */
+.header-juego {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.badge-mazo {
+  background: var(--bg-tarjeta-ui);
+  border: 1px solid var(--borde-suave);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.contador {
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+  font-weight: 600;
+}
+
+.turno-box {
+  text-align: center;
+  background: var(--bg-tarjeta-ui);
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--borde-suave);
+}
+
+.turno-box span {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--texto-secundario);
+}
+
+.turno-box h2 {
+  font-size: 1.35rem;
+  color: #ffd166;
+  margin-top: 2px;
+}
+
+/* Carta Central */
+.carta-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.carta {
+  width: 100%;
+  min-height: 290px;
+  border-radius: 24px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+/* Colores según el tipo de carta */
+.carta.tipo-pregunta {
+  background: linear-gradient(145deg, #3a86ff, #26547c);
+}
+
+.carta.tipo-reto {
+  background: linear-gradient(145deg, #ff4b5c, #b5172b);
+}
+
+.carta.tipo-votacion {
+  background: linear-gradient(145deg, #8338ec, #4a158b);
+}
+
+.carta.tipo-comodin {
+  background: linear-gradient(145deg, #ff9f1c, #c86d00);
+}
+
+.carta-tag {
+  background: rgba(0, 0, 0, 0.28);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.carta-texto {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 20px 0;
+}
+
+.carta-footer {
+  font-size: 0.88rem;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 7px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/* Botones */
+.controles-juego {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.btn-principal {
+  background: var(--acento-primario);
+  color: #ffffff;
+  padding: 15px 18px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.btn-secundario {
+  background: var(--bg-tarjeta-ui);
+  border: 1px solid var(--borde-suave);
+  color: var(--texto-principal);
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.btn-icon {
+  background: var(--bg-tarjeta-ui);
+  border: 1px solid var(--borde-suave);
+  color: var(--texto-principal);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ==========================================
+   ESTILOS MINIJUEGO T-O-D-I-T-O
+   ========================================== */
+.btn-minijuego {
+  width: 100%;
+  background: linear-gradient(135deg, #252538, #1a1a28);
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: var(--texto-principal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+
+.btn-minijuego .icono {
+  font-size: 1.8rem;
+}
+
+.btn-minijuego div {
+  flex: 1;
+}
+
+.btn-minijuego strong {
+  display: block;
+  font-size: 1rem;
+  color: #ffd166;
+}
+
+.btn-minijuego small {
+  font-size: 0.8rem;
+  color: var(--texto-secundario);
+}
+
+.todito-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 0;
+}
+
+.dado-caja {
+  width: 96px;
+  height: 96px;
+  background: #ffffff;
+  color: #12121a;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: 900;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  user-select: none;
+}
+
+.dado-caja.girando {
+  animation: sacudirDado 0.14s infinite alternate;
+  background: #ffd166;
+}
+
+@keyframes sacudirDado {
+  0% { transform: rotate(-12deg) scale(1.06); }
+  100% { transform: rotate(12deg) scale(0.95); }
+}
+
+.resultado-todito {
+  width: 100%;
+  background: var(--bg-tarjeta-ui);
+  border: 1px solid var(--borde-suave);
+  border-radius: 20px;
+  padding: 20px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.letra-gigante {
+  font-size: 3.2rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--acento-primario);
+  margin-bottom: 4px;
+}
+
+.resultado-todito h3 {
+  font-size: 1.3rem;
+}
+
+.resultado-todito p {
+  font-size: 0.95rem;
+  color: var(--texto-secundario);
+  line-height: 1.4;
+}
+
+.leyenda-todito {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 10px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  color: var(--texto-secundario);
+  text-align: center;
+}
+
+.leyenda-todito b {
+  color: #ffd166;
+}
+
+/* ==========================================
+   ESTILOS MINIJUEGO LA BOMBA
+   ========================================== */
+.btn-minijuego-bomba {
+  margin-top: 8px;
+  border-color: rgba(255, 75, 92, 0.35);
+}
+
+.btn-minijuego-bomba strong {
+  color: #ff7582;
+}
+
+.bomba-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  padding: 12px;
+}
+
+.bomba-icono {
+  font-size: 5.2rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.bomba-icono.tic-tac {
+  animation: latidoBomba 0.45s infinite alternate ease-in-out;
+}
+
+.bomba-icono.explotada {
+  animation: estallido 0.35s ease;
+}
+
+@keyframes latidoBomba {
+  0% { transform: scale(1) rotate(-4deg); }
+  100% { transform: scale(1.16) rotate(4deg); }
+}
+
+@keyframes estallido {
+  0% { transform: scale(0.6); }
+  70% { transform: scale(1.35); }
+  100% { transform: scale(1.1); }
+}
+
+.bomba-texto {
+  font-size: 1rem;
+  color: var(--texto-secundario);
+  line-height: 1.45;
+  max-width: 340px;
+}
+
+.carta.tipo-yonunca {
+  background: linear-gradient(145deg, #2ec4b6, #14746f);
+}
+
+/* ==========================================
+   ESTILO DESTACADO PARA BOTÓN "YO NUNCA"
+   ========================================== */
+.btn-modo[data-modo="yonunca"] {
+  background: linear-gradient(135deg, #1b3638, #17242b);
+  border: 1px solid rgba(46, 196, 182, 0.45);
+  box-shadow: 0 6px 18px rgba(46, 196, 182, 0.12);
+}
+
+.btn-modo[data-modo="yonunca"]:hover {
+  border-color: #2ec4b6;
+  background: linear-gradient(135deg, #214547, #1c2d36);
+}
+
+.btn-modo[data-modo="yonunca"] strong {
+  color: #64dfdf;
+}
+
+/* ==========================================
+   ESTILOS MINIJUEGO EL REY DE LA COPA
+   ========================================== */
+.btn-minijuego-copa {
+  margin-top: 8px;
+  border-color: rgba(255, 183, 3, 0.45);
+}
+
+.btn-minijuego-copa strong {
+  color: #ffb703;
+}
+
+.badge-reyes {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 183, 3, 0.14);
+  color: #ffd166;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.copa-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 0;
+}
+
+.naipe-carta {
+  width: 155px;
+  height: 215px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+  user-select: none;
+  border: 2px solid #e5e5e5;
+}
+
+.naipe-carta.negro {
+  color: #161622;
+}
+
+.naipe-carta.rojo {
+  color: #d90429;
+}
+
+.naipe-esquina {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.naipe-esquina.top {
+  text-align: left;
+}
+
+.naipe-esquina.bottom {
+  text-align: right;
+  transform: rotate(180deg);
+}
+
+.naipe-centro {
+  font-size: 3.4rem;
+  text-align: center;
+  line-height: 1;
+}
+
+.regla-copa-box {
+  width: 100%;
+  background: var(--bg-tarjeta-ui);
+  border: 1px solid var(--borde-suave);
+  border-radius: 18px;
+  padding: 16px;
+  text-align: center;
+}
+
+.regla-copa-box h3 {
+  font-size: 1.15rem;
+  color: #ffd166;
+  margin-bottom: 6px;
+}
+
+.regla-copa-box p {
+  font-size: 0.94rem;
+  color: var(--texto-secundario);
+  line-height: 1.4;
+}
+
+/* ==========================================
+   ANIMACIÓN SUAVE AL CAMBIAR DE CARTA
+   ========================================== */
+@keyframes aparecerCarta {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96) rotate(-1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.animar-carta {
+  animation: aparecerCarta 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sacarNaipe {
+  0% {
+    opacity: 0.2;
+    transform: translateY(-16px) scale(0.92) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.animar-naipe {
+  animation: sacarNaipe 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================
+   ESTILOS MINIJUEGO EL IMPOSTOR
+   ========================================== */
+.btn-modo-impostor {
+  background: linear-gradient(145deg, rgba(168, 85, 247, 0.24), rgba(88, 28, 135, 0.14));
+  border-color: rgba(192, 132, 252, 0.65);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.22), inset 0 0 12px rgba(192, 132, 252, 0.12);
+}
+
+.btn-modo-impostor strong {
+  color: #e9d5ff;
+  text-shadow: 0 0 10px rgba(192, 132, 252, 0.45);
+}
+
+.btn-modo-impostor:hover {
+  border-color: rgba(216, 180, 254, 0.9);
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.38), inset 0 0 14px rgba(216, 180, 254, 0.18);
+}
+
+.imp-pack-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-tarjeta-ui);
+  border: 1px solid var(--borde-suave);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+
+.imp-select {
+  background: #141420;
+  color: var(--texto-principal, #f8fafc);
+  border: 1px solid var(--borde-suave);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
+.imp-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.imp-card {
+  width: 100%;
+  min-height: 210px;
+  border-radius: 22px;
+  padding: 22px 18px;
+  border: 1px solid var(--borde-suave);
+  background: linear-gradient(145deg, #222235, #181826);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.imp-card.civil {
+  border-color: rgba(34, 197, 94, 0.5);
+  background: linear-gradient(145deg, #163022, #122119);
+}
+
+.imp-card.impostor {
+  border-color: rgba(239, 68, 68, 0.65);
+  background: linear-gradient(145deg, #3a1720, #231117);
+}
+
+.imp-card.debate {
+  border-color: rgba(56, 189, 248, 0.5);
+  background: linear-gradient(145deg, #15293b, #111c29);
+}
+
+.imp-card.solucion {
+  border-color: rgba(255, 183, 3, 0.55);
+  background: linear-gradient(145deg, #332712, #20190d);
+}
+
+.imp-titulo-rol {
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+
+.imp-pista {
+  font-size: 0.92rem;
+  color: var(--texto-secundario);
+  max-width: 34ch;
+  line-height: 1.4;
+}
+
+.imp-controles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ==========================================
+   CONTADOR, SUGERENCIAS Y FIRMA DE AUTOR
+   ========================================== */
+.caja-visitas {
+  width: 100%;
+  margin-top: 18px;
+  padding: 10px 14px;
+  background: rgba(255, 209, 102, 0.08);
+  border: 1px solid rgba(255, 209, 102, 0.25);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--texto-principal, #f8fafc);
+}
+
+.caja-visitas span {
+  color: #ffd166;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.caja-sugerencias {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--bg-tarjeta-ui);
+  border: 1px dashed var(--borde-suave);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--texto-principal, #f8fafc);
+  line-height: 1.4;
+}
+
+.caja-sugerencias span {
+  display: block;
+  margin-top: 4px;
+  color: var(--texto-secundario);
+  font-style: italic;
+}
+
+.pie-autor {
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--borde-suave);
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--texto-secundario);
+}
+
+.pie-autor strong {
+  color: var(--texto-principal, #f8fafc);
+  font-weight: 600;
+}

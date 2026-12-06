@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Copas & Confesiones - Juegos para tomar y previa con amigos</title>
+  <meta name="description" content="Juega gratis en tu celular a Copas & Confesiones: Yo Nunca, El Impostor, El Rey de la Copa, La Bomba y cartas para previa con amigos.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Copas & Confesiones - Juegos para tomar y previa con amigos">
+  <meta property="og:description" content="Cartas, confesiones, retos y minijuegos para animar reuniones y previas desde tu celular.">
+  <!-- Conectamos nuestra hoja de estilos -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main class="app-container">
+
+    <!-- ==========================================
+         PANTALLA 1: MENÚ Y CONFIGURACIÓN
+         ========================================== -->
+    <section id="pantalla-inicio" class="pantalla activa">
+      <header class="header-inicio">
+        <h1>🔥 Copas & Confesiones</h1>
+        <p>Elige el ambiente, agrega jugadores y que empiece la noche.</p>
+      </header>
+
+      <!-- Registro de Jugadores -->
+      <div class="caja-config">
+        <label for="input-jugador">👥 Jugadores (mínimo 2):</label>
+        <div class="input-grupo">
+          <input type="text" id="input-jugador" placeholder="Nombre del jugador..." maxlength="15">
+          <button type="button" id="btn-agregar" class="btn-secundario">+</button>
+        </div>
+        <!-- Aquí aparecerán las etiquetas con los nombres -->
+        <div id="lista-jugadores" class="tags-jugadores"></div>
+      </div>
+
+      <!-- Interruptor Modo Tragos -->
+      <div class="caja-config switch-fila">
+        <div>
+          <strong>🍻 Modo con Tragos</strong>
+          <small>Si lo apagas, los tragos cambian por retos.</small>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="check-tragos" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Selección de Mazo / Modo -->
+      <div class="caja-config">
+        <label>🎴 Elige un mazo para empezar:</label>
+        <div class="grid-modos">
+          <button class="btn-modo" data-modo="rompehielos">
+            <span class="icono">🧊</span>
+            <strong>Rompehielos</strong>
+            <small>Suave, para conocerse</small>
+          </button>
+
+          <button class="btn-modo" data-modo="previa">
+            <span class="icono">🍻</span>
+            <strong>Previa / Fiesta</strong>
+            <small>Retos, votos y grupo</small>
+          </button>
+
+          <button class="btn-modo" data-modo="parejas">
+            <span class="icono">❤️</span>
+            <strong>Parejas / Citas</strong>
+            <small>Conexión e intimidad</small>
+          </button>
+
+          <button class="btn-modo" data-modo="sinfiltro">
+            <span class="icono">🌶️</span>
+            <strong>Sin Filtro</strong>
+            <small>Verdades incómodas</small>
+          </button>
+
+          <button class="btn-modo" data-modo="yonunca">
+            <span class="icono">🍺</span>
+            <strong>Yo Nunca</strong>
+            <small>Quien lo hizo toma</small>
+          </button>
+
+          <button type="button" id="btn-abrir-impostor" class="btn-modo btn-modo-impostor">
+            <span class="icono">🕵️</span>
+            <strong>El Impostor</strong>
+            <small>Palabra secreta y deducción</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- Minijuegos rápidos -->
+      <div class="caja-config">
+        <label>🎲 Minijuegos de mesa:</label>
+        <button id="btn-abrir-todito" class="btn-minijuego">
+          <span class="icono">🎲</span>
+          <div>
+            <strong>T - O - D - I - T - O</strong>
+            <small>Dado del 1 al 6 con reglas rápidas</small>
+          </div>
+          <span>➔</span>
+        </button>
+
+        <button id="btn-abrir-bomba" class="btn-minijuego btn-minijuego-bomba">
+          <span class="icono">💣</span>
+          <div>
+            <strong>La Bomba</strong>
+            <small>Categoría rápida y tiempo sorpresa</small>
+          </div>
+          <span>➔</span>
+        </button>
+
+        <button id="btn-abrir-reycopa" class="btn-minijuego btn-minijuego-copa">
+          <span class="icono">👑</span>
+          <div>
+            <strong>El Rey de la Copa</strong>
+            <small>Baraja de 52 cartas con reglas clásicas</small>
+          </div>
+          <span>➔</span>
+        </button>
+      </div>
+
+      <!-- Contador de visitas (solo en el menú principal) -->
+      <div class="caja-visitas">
+        👀 Visitas totales: <span id="visitas-globales">...</span>
+      </div>
+
+      <!-- Buzón de sugerencias (solo en el menú principal) -->
+      <div class="caja-sugerencias">
+        📩 Buzón de sugerencias: en construcción...
+        <span>nuestro diseñador sigue en las previas. ¡Pronto disponible!</span>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 2: TABLERO DE CARTAS
+         ========================================== -->
+    <section id="pantalla-juego" class="pantalla">
+      <header class="header-juego">
+        <button id="btn-volver" class="btn-icon">⬅ Menú</button>
+        <span id="indicador-mazo" class="badge-mazo">Rompehielos</span>
+        <span id="contador-cartas" class="contador">1 / 10</span>
+      </header>
+
+      <!-- Turno actual -->
+      <div class="turno-box">
+        <span>Turno de:</span>
+        <h2 id="nombre-turno">Jugador 1</h2>
+      </div>
+
+      <!-- La Carta Central -->
+      <div class="carta-wrapper">
+        <article id="carta-activa" class="carta tipo-pregunta">
+          <span id="etiqueta-tipo" class="carta-tag">🤔 PREGUNTA</span>
+          <p id="texto-carta" class="carta-texto">Aquí aparecerá el texto de la carta...</p>
+          <span id="penalizacion-carta" class="carta-footer">O tomas 1 trago 🍻</span>
+        </article>
+      </div>
+
+      <!-- Controles inferiores -->
+      <div class="controles-juego">
+        <button id="btn-cambiar" class="btn-secundario" title="Cambiar carta si no quieres responder">
+          🔄 Cambiar (Toma 1)
+        </button>
+        <button id="btn-siguiente" class="btn-principal">
+          Siguiente Carta ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 3: MINIJUEGO T-O-D-I-T-O
+         ========================================== -->
+    <section id="pantalla-todito" class="pantalla">
+      <header class="header-juego">
+        <button id="btn-volver-todito" class="btn-icon">⬅ Menú</button>
+        <span class="badge-mazo">🎲 T-O-D-I-T-O</span>
+        <span class="contador">1 - 6</span>
+      </header>
+
+      <div class="turno-box">
+        <span>Lanza el dado:</span>
+        <h2 id="turno-todito">Jugador 1</h2>
+      </div>
+
+      <!-- Zona central del dado y resultado -->
+      <div class="todito-wrapper">
+        <div id="dado-visual" class="dado-caja">🎲</div>
+
+        <div class="resultado-todito">
+          <span id="letra-todito" class="letra-gigante">?</span>
+          <h3 id="titulo-todito">Lanza el dado</h3>
+          <p id="desc-todito">Toca el botón para girar el dado y descubrir qué letra te toca.</p>
+        </div>
+
+        <!-- Leyenda rápida de referencia -->
+        <div class="leyenda-todito">
+          <span><b>1:</b> Tomas</span>
+          <span><b>2:</b> Obedeces</span>
+          <span><b>3:</b> Derecha</span>
+          <span><b>4:</b> Izquierda</span>
+          <span><b>5:</b> Todos</span>
+          <span><b>6:</b> Ordenas</span>
+        </div>
+      </div>
+
+      <button id="btn-lanzar-dado" class="btn-principal" style="width: 100%;">
+        🎲 Lanzar Dado
+      </button>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 4: MINIJUEGO LA BOMBA
+         ========================================== -->
+    <section id="pantalla-bomba" class="pantalla">
+      <header class="header-juego">
+        <button id="btn-volver-bomba" class="btn-icon">⬅ Menú</button>
+        <span class="badge-mazo">💣 La Bomba</span>
+        <span id="estado-bomba" class="contador">LISTA</span>
+      </header>
+
+      <div class="turno-box">
+        <span>Categoría:</span>
+        <h2 id="categoria-bomba">Toca iniciar para ver la categoría</h2>
+      </div>
+
+      <div class="bomba-wrapper">
+        <div id="icono-bomba" class="bomba-icono">💣</div>
+        <p id="instruccion-bomba" class="bomba-texto">
+          Cuando inicie, digan una palabra de la categoría y pasen el celular rápido. ¡El tiempo es secreto!
+        </p>
+      </div>
+
+      <button id="btn-iniciar-bomba" class="btn-principal" style="width: 100%;">
+        🔥 Encender Bomba
+      </button>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 5: MINIJUEGO EL REY DE LA COPA
+         ========================================== -->
+    <section id="pantalla-reycopa" class="pantalla">
+      <header class="header-juego">
+        <button id="btn-volver-reycopa" class="btn-icon">⬅ Menú</button>
+        <span class="badge-mazo">👑 Rey de la Copa</span>
+        <span id="contador-copa" class="contador">52 / 52</span>
+      </header>
+
+      <div class="turno-box">
+        <span>Turno de:</span>
+        <h2 id="turno-copa">Jugador 1</h2>
+        <small id="contador-reyes" class="badge-reyes">👑 Reyes: 0 / 4</small>
+      </div>
+
+      <div class="copa-wrapper">
+        <!-- Naipe de poker virtual -->
+        <div id="naipe-visual" class="naipe-carta negro">
+          <span id="naipe-valor-top" class="naipe-esquina top">K</span>
+          <span id="naipe-palo-centro" class="naipe-centro">👑</span>
+          <span id="naipe-valor-bottom" class="naipe-esquina bottom">K</span>
+        </div>
+
+        <!-- Regla de la carta -->
+        <div class="regla-copa-box">
+          <h3 id="titulo-regla-copa">Baraja lista (52 cartas)</h3>
+          <p id="desc-regla-copa">Toca "Sacar Carta" para revelar tu naipe y su regla.</p>
+        </div>
+      </div>
+
+      <button id="btn-sacar-copa" class="btn-principal" style="width: 100%;">
+        🃏 Sacar Carta
+      </button>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 6: MINIJUEGO EL IMPOSTOR
+         ========================================== -->
+    <section id="pantalla-impostor" class="pantalla">
+      <header class="header-juego">
+        <button id="btn-volver-impostor" class="btn-icon">⬅ Menú</button>
+        <span class="badge-mazo">🕵️ El Impostor</span>
+        <span id="imp-estado-ronda" class="contador">Turno 1</span>
+      </header>
+
+      <div class="imp-pack-barra">
+        <label for="imp-pack">Tema:</label>
+        <select id="imp-pack" class="imp-select">
+          <option value="general">General / Reunión</option>
+          <option value="comida">Comidas y Antojos</option>
+          <option value="lugares">Lugares</option>
+        </select>
+      </div>
+
+      <div class="turno-box">
+        <span>Le toca ver a:</span>
+        <h2 id="imp-jugador-actual">Jugador 1</h2>
+      </div>
+
+      <div class="imp-wrapper">
+        <div id="imp-tarjeta-rol" class="imp-card oculta">
+          <span id="imp-etiqueta-rol" class="carta-tag">🔒 ROL OCULTO</span>
+          <h3 id="imp-texto-rol" class="imp-titulo-rol">Pasa el celular y toca 'Ver mi rol'</h3>
+          <p id="imp-pista-rol" class="imp-pista">Asegúrate de que nadie más mire la pantalla.</p>
+        </div>
+      </div>
+
+      <div class="imp-controles">
+        <button type="button" id="btn-imp-revelar" class="btn-secundario">👁️ Ver mi rol</button>
+        <button type="button" id="btn-imp-siguiente" class="btn-principal" style="display: none;">
+          Siguiente jugador ➔
+        </button>
+        <button type="button" id="btn-imp-mostrar-impostor" class="btn-principal" style="display: none;">
+          🎭 Revelar Impostor
+        </button>
+        <button type="button" id="btn-imp-nueva-ronda" class="btn-secundario">🔄 Nueva ronda</button>
+      </div>
+    </section>
+
+    <!-- Cierre con firma de autor -->
+    <footer class="pie-autor">
+      Hecho en un bar con 🍻 por <strong>Blady / Parker</strong>
+    </footer>
+
+  </main>
+
+  <!-- Conectamos primero la base de datos de cartas y luego la lógica -->
+  <script src="js/cartas.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/todito.js"></script>
+  <script src="js/bomba.js"></script>
+  <script src="js/reycopa.js"></script>
+  <script src="js/impostor.js"></script>
+
+</body>
+</html>
