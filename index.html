@@ -331,19 +331,5 @@
   <script src="js/reycopa.js"></script>
   <script src="js/impostor.js"></script>
 
-  <!-- Contador global de visitas -->
-  <script>
-    fetch('https://api.counterapi.dev/v1/copas-y-confesiones/visitas/up')
-      .then(res => res.json())
-      .then(data => {
-        const el = document.getElementById('visitas-globales');
-        if (el) el.textContent = data.count;
-      })
-      .catch(() => {
-        const el = document.getElementById('visitas-globales');
-        if (el) el.textContent = '—';
-      });
-  </script>
-
 </body>
 </html>
