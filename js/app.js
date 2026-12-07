@@ -231,20 +231,21 @@ async function actualizarVisitasGlobales() {
   const elVisitas = document.getElementById("visitas-globales");
   if (!elVisitas) return;
 
-  const nombreContador = "copas-confesiones-blady";
-  const claveSesion = `visita_contada_${nombreContador}`;
+  const namespace = "copas-confesiones-blady";
+  const key = "visitas";
+  const claveSesion = `visita_contada_${namespace}`;
   const yaContoEnEstaPestana = sessionStorage.getItem(claveSesion) === "1";
 
   const endpoint = yaContoEnEstaPestana
-    ? `https://api.counterapi.dev/v1/${nombreContador}/visitas`
-    : `https://api.counterapi.dev/v1/${nombreContador}/visitas/up`;
+    ? `https://abacus.jasoncameron.dev/get/${namespace}/${key}`
+    : `https://abacus.jasoncameron.dev/hit/${namespace}/${key}`;
 
   try {
     const respuesta = await fetch(endpoint);
     const datos = await respuesta.json();
 
-    if (datos && typeof datos.count === "number") {
-      elVisitas.textContent = datos.count.toLocaleString("es-PE");
+    if (datos && typeof datos.value === "number") {
+      elVisitas.textContent = datos.value.toLocaleString("es-PE");
       if (!yaContoEnEstaPestana) {
         sessionStorage.setItem(claveSesion, "1");
       }
